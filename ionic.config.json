@@ -1,0 +1,7 @@
+{
+  "name": "miProyectoUniversidad",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

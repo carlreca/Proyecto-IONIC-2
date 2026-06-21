@@ -1,0 +1,92 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title style="text-transform: capitalize;">{{ folder }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card *ngIf="folder?.toLowerCase() === 'personal'">
+    <ion-card-header>
+      <ion-card-title>Datos Académicos</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p><strong>Perfil:</strong> TSU en Informática</p>
+      <p><strong>Carrera:</strong> Ingeniería en Sistemas e Informática</p>
+      <p><strong>Ubicación:</strong> Caracas, Venezuela</p>
+      <p><strong>Especialidad:</strong> Gestión de Infraestructura IT</p>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card *ngIf="folder?.toLowerCase() === 'inicio'">
+    <ion-card-header>
+      <ion-card-title>Bienvenido</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      Esta es una aplicación desarrollada en Ionic para la evaluación de la universidad. 
+      Utiliza una arquitectura de componentes independientes (Standalone).
+    </ion-card-content>
+  </ion-card>
+
+  <ng-container *ngIf="folder?.toLowerCase() === 'contacto'">
+    
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Información de Contacto</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list>
+          <ion-item>
+            <ion-icon name="mail-outline" slot="start"></ion-icon>
+            <ion-label>Sistemas@sistemasH61H2CM</ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-icon name="logo-linkedin" slot="start"></ion-icon>
+            <ion-label>LinkedIn Profesional</ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Enviar un Mensaje</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <form [formGroup]="contactoForm" (ngSubmit)="enviarMensaje()">
+          
+          <ion-item>
+            <ion-input label="Nombre Completo" labelPlacement="floating" type="text" formControlName="nombre" placeholder="Ej. Carlos Carrizales"></ion-input>
+          </ion-item>
+          <ion-text color="danger" *ngIf="contactoForm.get('nombre')?.invalid && contactoForm.get('nombre')?.touched">
+            <p style="font-size: 12px; margin-left: 16px;">El nombre es requerido (mínimo 3 caracteres).</p>
+          </ion-text>
+
+          <ion-item>
+            <ion-input label="Correo Electrónico" labelPlacement="floating" type="email" formControlName="email" placeholder="ejemplo@correo.com"></ion-input>
+          </ion-item>
+          <ion-text color="danger" *ngIf="contactoForm.get('email')?.invalid && contactoForm.get('email')?.touched">
+            <p style="font-size: 12px; margin-left: 16px;">Ingrese un correo válido.</p>
+          </ion-text>
+
+          <ion-item>
+            <ion-textarea label="Mensaje" labelPlacement="floating" formControlName="mensaje" rows="4" placeholder="Escribe tu mensaje aquí..."></ion-textarea>
+          </ion-item>
+          <ion-text color="danger" *ngIf="contactoForm.get('mensaje')?.invalid && contactoForm.get('mensaje')?.touched">
+            <p style="font-size: 12px; margin-left: 16px;">El mensaje debe tener al menos 10 caracteres.</p>
+          </ion-text>
+
+          <ion-button expand="block" type="submit" class="ion-margin-top" [disabled]="contactoForm.invalid">
+            Enviar Mensaje
+            <ion-icon slot="end" name="send"></ion-icon>
+          </ion-button>
+          
+        </form>
+      </ion-card-content>
+    </ion-card>
+
+  </ng-container>
+</ion-content>
